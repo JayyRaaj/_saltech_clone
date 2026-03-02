@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI & ML Consulting, Custom AI Development Company - Saltech</title>
+  <meta name="description" content="From strategy to deployment, we help you build intelligent software that solves real problems and fuels scalable growth. Simplifying AI™ for your business." />
+  <meta name="keywords" content="AI consulting, machine learning, custom software development, data analytics, digital marketing, AI agents, Iowa, Texas" />
+  <meta property="og:title" content="Saltech AI – Simplifying AI™ for Your Business" />
+  <meta property="og:description" content="We Solve the AI Adoption Gap and Put AI to Work for Your Business." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saltech.ai/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230f172a'/><path d='M55 20L25 52h22v28l28-32H53z' fill='%2306b6d4'/></svg>" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            navy: { 950: '#060d1a', 900: '#0f172a', 800: '#1e293b', 700: '#334155' },
+            teal: { 400: '#22d3ee', 500: '#06b6d4', 600: '#0891b2' },
+            gold: { 400: '#fbbf24', 500: '#f59e0b', 600: '#d97706' },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ─── Base ─── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Inter', system-ui, sans-serif; }
+
+    /* ─── Gradient text utility ─── */
+    .gradient-text {
+      background: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Hero background ─── */
+    .hero-bg {
+      background: linear-gradient(145deg, #060d1a 0%, #0f172a 45%, #0c2040 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      right: -5%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      background: radial-gradient(circle, rgba(6,182,212,.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      bottom: -15%;
+      left: -5%;
+      width: 40vw;
+      height: 40vw;
+      max-width: 500px;
+      max-height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,.09) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    /* ─── Grid overlay ─── */
+    .tech-grid {
+      background-image:
+        linear-gradient(rgba(6,182,212,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6,182,212,.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* ─── Glassmorphism card ─── */
+    .glass-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(12px);
+    }
+
+    /* ─── Scroll-reveal ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Service cards ─── */
+    .service-card {
+      transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    }
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 24px 60px rgba(6,182,212,.13);
+      border-color: rgba(6,182,212,.4) !important;
+    }
+    .icon-ring {
+      background: linear-gradient(135deg, rgba(6,182,212,.14), rgba(59,130,246,.10));
+      border: 1px solid rgba(6,182,212,.22);
+      transition: background .3s ease, border-color .3s ease;
+    }
+    .service-card:hover .icon-ring {
+      background: linear-gradient(135deg, rgba(6,182,212,.28), rgba(59,130,246,.18));
+      border-color: rgba(6,182,212,.5);
+    }
+
+    /* ─── Testimonial cards ─── */
+    .testimonial-card {
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 44px rgba(0,0,0,.10);
+    }
+
+    /* ─── Primary CTA button (cyan) ─── */
+    .btn-primary {
+      background: linear-gradient(135deg, #06b6d4, #0891b2);
+      position: relative;
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.18), transparent);
+      transform: translateX(-110%);
+      transition: transform .4s ease;
+    }
+    .btn-primary:hover::before { transform: translateX(110%); }
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(6,182,212,.42);
+    }
+
+    /* ─── Gold CTA button ─── */
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(245,158,11,.42);
+    }
+
+    /* ─── Outline button ─── */
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,.22);
+      transition: border-color .3s ease, background .3s ease;
+    }
+    .btn-outline:hover {
+      border-color: rgba(6,182,212,.55);
+      background: rgba(255,255,255,.04);
+    }
+
+    /* ─── Floating dots ─── */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-18px); }
+    }
+    .float-dot { animation: floatY 6s ease-in-out infinite; }
+    .float-dot:nth-child(2) { animation-delay: 2s; }
+    .float-dot:nth-child(3) { animation-delay: 4s; }
+
+    /* ─── Mobile nav drawer ─── */
+    #mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease;
+    }
+    #mobile-menu.open { max-height: 540px; }
+
+    /* ─── Navbar scroll glaze ─── */
+    .nav-glazed {
+      background: rgba(6,13,26,.94) !important;
+      box-shadow: 0 4px 40px rgba(0,0,0,.35);
+      backdrop-filter: blur(22px) !important;
+    }
+
+    /* ─── Stat hover lift ─── */
+    .stat-item { transition: transform .25s ease; cursor: default; }
+    .stat-item:hover { transform: scale(1.07); }
+
+    /* ─── Input focus ─── */
+    .form-input:focus {
+      outline: none;
+      ring: 2px solid #06b6d4;
+      border-color: #06b6d4;
+      box-shadow: 0 0 0 3px rgba(6,182,212,.15);
+    }
+
+    /* ─── Section divider ─── */
+    .divider-glow {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(6,182,212,.35), transparent);
+    }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900 antialiased">
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                      NAVIGATION                         ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<nav id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300"
+     style="background: rgba(6,13,26,.82); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,.07);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo -->
+      <a href="/" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+             style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+          <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-white font-extrabold text-xl tracking-tight leading-none">
+            Saltech<span class="text-cyan-400">AI</span>
+          </span>
+          <div class="text-cyan-400 font-semibold leading-none mt-0.5"
+               style="font-size: 9px; letter-spacing: .18em; text-transform: uppercase;">Simplifying AI™</div>
+        </div>
+      </a>
+
+      <!-- Desktop links -->
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="/" class="text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5">Home</a>
+
+        <!-- Services dropdown -->
+        <div class="relative group">
+          <button class="text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5 flex items-center gap-1.5">
+            Services
+            <svg class="w-3.5 h-3.5 transition-transform duration-200 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+          <div class="absolute top-full left-0 mt-2 w-58 rounded-2xl shadow-2xl
+                      opacity-0 invisible group-hover:opacity-100 group-hover:visible
+                      transition-all duration-200 translate-y-1 group-hover:translate-y-0 py-2 z-50"
+               style="background: #1a2540; border: 1px solid rgba(255,255,255,.09); min-width: 220px;">
+            <a href="/artificial-intelligence"   class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>AI &amp; Machine Learning</a>
+            <a href="/software-development"      class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>Software Development</a>
+            <a href="/data-analytics"            class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>Data &amp; Analytics</a>
+            <a href="/digital-marketing"         class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>Digital Marketing</a>
+            <a href="/ai-agents"                 class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>AI Agents</a>
+            <a href="/strategy-consulting"       class="nav-drop-item flex items-center gap-3 px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-white/5 transition-colors"><span class="w-1.5 h-1.5 rounded-full bg-cyan-400 flex-shrink-0"></span>Strategy &amp; Consulting</a>
+          </div>
+        </div>
+
+        <a href="#about"   class="text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5">About</a>
+        <a href="#"        class="text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5">Blog</a>
+        <a href="#contact" class="text-gray-300 hover:text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors hover:bg-white/5">Contact</a>
+      </div>
+
+      <!-- Desktop CTA -->
+      <div class="hidden lg:block">
+        <a href="https://saltech.ai/contact-us/"
+           class="btn-gold text-white font-bold px-6 py-2.5 rounded-full text-sm inline-block">
+          Book A Consult
+        </a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="hamburger" class="lg:hidden text-gray-300 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors" aria-label="Open menu">
+        <svg id="icon-menu"  class="w-6 h-6"         fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
+        <svg id="icon-close" class="w-6 h-6 hidden"  fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" style="background: rgba(6,13,26,.97); border-top: 1px solid rgba(255,255,255,.07);">
+    <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+      <a href="/"        class="block text-gray-300 hover:text-white px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors">Home</a>
+      <a href="#services" class="block text-gray-300 hover:text-white px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors">Services</a>
+      <a href="#about"   class="block text-gray-300 hover:text-white px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors">About</a>
+      <a href="#"        class="block text-gray-300 hover:text-white px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors">Blog</a>
+      <a href="#contact" class="block text-gray-300 hover:text-white px-4 py-3 rounded-xl text-sm font-medium hover:bg-white/5 transition-colors">Contact</a>
+      <div class="pt-3 pb-1">
+        <a href="https://saltech.ai/contact-us/"
+           class="btn-gold block w-full text-center text-white font-bold px-6 py-3.5 rounded-full text-sm">
+          Book A Consult
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                       HERO                              ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section class="hero-bg tech-grid min-h-screen flex flex-col justify-center relative" style="padding-top: 80px;">
+
+  <!-- Decorative floating dots -->
+  <div class="float-dot absolute top-1/4 right-10 w-3 h-3 rounded-full bg-cyan-400 opacity-50"></div>
+  <div class="float-dot absolute top-2/5 right-1/4 w-2 h-2 rounded-full bg-blue-400 opacity-35"></div>
+  <div class="float-dot absolute bottom-1/3 left-14 w-2 h-2 rounded-full bg-cyan-300 opacity-45"></div>
+
+  <!-- Glow blobs -->
+  <div class="absolute top-24 right-0 w-80 h-80 opacity-[.07] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, #06b6d4, transparent); filter: blur(70px);"></div>
+  <div class="absolute bottom-10 left-0 w-64 h-64 opacity-[.06] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, #3b82f6, transparent); filter: blur(60px);"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-36 w-full relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+
+      <!-- Eyebrow badge -->
+      <div class="reveal inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-8"
+           style="background: rgba(6,182,212,.1); border: 1px solid rgba(6,182,212,.28); color: #22d3ee;">
+        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
+        Your Future. Our Focus.
+      </div>
+
+      <!-- Main headline -->
+      <h1 class="reveal text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-black text-white leading-[1.08] tracking-tight mb-5"
+          style="transition-delay: .12s;">
+        Your Business
+        <span class="block gradient-text mt-2">Powered by AI</span>
+      </h1>
+
+      <!-- Sub-headline -->
+      <p class="reveal text-lg sm:text-xl md:text-2xl text-gray-200 font-semibold leading-relaxed mb-4"
+         style="transition-delay: .22s;">
+        We Solve the AI Adoption Gap and Put AI to Work for Your Business.
+      </p>
+      <p class="reveal text-base sm:text-lg text-gray-400 leading-relaxed max-w-2xl mx-auto mb-10"
+         style="transition-delay: .32s;">
+        From strategy to deployment, we help you build intelligent software that solves real problems and fuels scalable growth.
+      </p>
+
+      <!-- CTA buttons -->
+      <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center"
+           style="transition-delay: .42s;">
+        <a href="https://saltech.ai/contact-us/"
+           class="btn-primary text-white font-bold px-10 py-4 rounded-full text-lg w-full sm:w-auto text-center">
+          Book A Consult
+        </a>
+        <a href="#services"
+           class="btn-outline text-white font-semibold px-10 py-4 rounded-full text-lg w-full sm:w-auto text-center flex items-center justify-center gap-2 group">
+          Explore Services
+          <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+      <!-- Trust signals -->
+      <div class="reveal flex flex-wrap items-center justify-center gap-6 mt-14"
+           style="transition-delay: .54s;">
+        <!-- Avatars -->
+        <div class="flex -space-x-2.5">
+          <div class="w-10 h-10 rounded-full ring-2 ring-navy-900 flex items-center justify-center text-xs font-bold text-white"
+               style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">BW</div>
+          <div class="w-10 h-10 rounded-full ring-2 ring-navy-900 flex items-center justify-center text-xs font-bold text-white"
+               style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">CG</div>
+          <div class="w-10 h-10 rounded-full ring-2 ring-navy-900 flex items-center justify-center text-xs font-bold text-white"
+               style="background: linear-gradient(135deg, #f59e0b, #ef4444);">JC</div>
+        </div>
+        <!-- Rating -->
+        <div class="text-left">
+          <div class="flex items-center gap-0.5 mb-1">
+            <!-- 5 stars (inline, shared path) -->
+            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            <span class="text-white text-sm font-bold ml-1.5">5.0</span>
+          </div>
+          <p class="text-gray-400 text-xs">78+ verified client reviews</p>
+        </div>
+        <div class="h-8 w-px bg-white/15 hidden sm:block"></div>
+        <div class="hidden sm:block text-left">
+          <div class="text-white font-black text-xl leading-none">20+</div>
+          <div class="text-gray-400 text-xs mt-0.5">Years of Experience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll nudge -->
+  <div class="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-gray-600 pointer-events-none">
+    <span class="uppercase tracking-widest" style="font-size: 9px; letter-spacing: .2em;">Scroll</span>
+    <div class="w-px h-7 bg-gradient-to-b from-gray-600 to-transparent"></div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                    STATS STRIP                          ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section style="background: #0a1022; border-top: 1px solid rgba(255,255,255,.06); border-bottom: 1px solid rgba(255,255,255,.06);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-8 gap-x-4 text-center">
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text mb-1">78+</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-3xl font-black gradient-text mb-1">20+</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Years</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-lg font-bold text-cyan-400 mb-1">Strategic AI</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Approach</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-lg font-bold text-cyan-400 mb-1">Results First</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Focused</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-lg font-bold text-cyan-400 mb-1">Built on Trust</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Foundation</div>
+      </div>
+      <div class="stat-item">
+        <div class="text-lg font-bold text-cyan-400 mb-1">Tech Made Simple</div>
+        <div class="text-gray-500 text-xs font-semibold uppercase tracking-wider">Philosophy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                  SERVICES SECTION                       ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="services" class="py-24 lg:py-32 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-5"
+           style="background: rgba(6,182,212,.07); border: 1px solid rgba(6,182,212,.22); color: #0891b2;">
+        Innovation Hub
+      </div>
+      <h2 class="text-4xl sm:text-5xl font-black leading-tight mb-4" style="color: #0f172a;">
+        AI Solutions Tailored to
+        <span class="gradient-text"> Your Industry</span>
+      </h2>
+      <p class="text-lg text-gray-500 leading-relaxed">
+        From intelligent automation to scalable software, we deliver end-to-end solutions that transform how your business operates.
+      </p>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+      <!-- 1: AI & ML -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.698-1.382 2.698H4.182c-1.41 0-2.38-1.698-1.381-2.698L4.2 15.3"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">01</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">AI &amp; ML</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          Built on strong data foundations, we create advanced AI solutions that leverage the latest Generative and Agentic AI technologies, customized for each industry and department.
+        </p>
+        <a href="/artificial-intelligence" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- 2: Software Development -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="transition-delay:.07s;">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">02</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Software Development</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          Power your business with secure, scalable, and high-performance software solutions. Saltech Systems is a trusted leader in custom software development with a proven record of driving real results.
+        </p>
+        <a href="/software-development" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- 3: Data & Analytics -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="transition-delay:.14s;">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">03</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Data &amp; Analytics</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          We build strong data foundations through a governance framework that ensures compliance and drives measurable value. Our advanced analytics and solutions empower smarter decisions and stronger results to amplify impact.
+        </p>
+        <a href="/data-analytics" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- 4: Digital Marketing -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="transition-delay:.07s;">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">04</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Digital Marketing</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          We move fast with innovation, connect through empathy, and scale with global reach. Saltech Systems transforms these strengths into powerful digital marketing that drives client growth.
+        </p>
+        <a href="/digital-marketing" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- 5: AI Agents -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="transition-delay:.14s;">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 002.25-2.25V6.75a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 6.75v10.5a2.25 2.25 0 002.25 2.25zm.75-12h9v9h-9v-9z"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">05</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">AI Agents</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          AI agents automate repetitive tasks across departments and tackle complex problems by breaking them into clear steps. They interact with customers in natural, human-like language, enabling seamless AI-human communication.
+        </p>
+        <a href="/ai-agents" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- 6: Strategy & Consulting -->
+      <div class="service-card bg-white rounded-2xl p-8 border border-gray-100 shadow-sm reveal" style="transition-delay:.21s;">
+        <div class="icon-ring w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+          <svg class="w-7 h-7 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/>
+          </svg>
+        </div>
+        <div class="text-xs font-black text-cyan-500 uppercase tracking-widest mb-2">06</div>
+        <h3 class="text-xl font-bold text-gray-900 mb-3">Strategy &amp; Consulting</h3>
+        <p class="text-gray-500 leading-relaxed text-sm mb-6">
+          Partner with Saltech AI to accelerate digital transformation and seamlessly integrate AI. Our strategic consulting empowers innovation and maximizes operational efficiency.
+        </p>
+        <a href="/strategy-consulting" class="inline-flex items-center gap-2 text-cyan-600 hover:text-cyan-500 font-semibold text-sm transition-colors group">
+          Learn More
+          <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+    </div><!-- /grid -->
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                 ABOUT / MISSION                         ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="about" class="py-24 lg:py-32 relative overflow-hidden" style="background: #0f172a;">
+  <!-- Background glows -->
+  <div class="absolute top-0 right-0 w-1/2 h-full pointer-events-none opacity-[.06]"
+       style="background: radial-gradient(ellipse at top right, #06b6d4, transparent 60%);"></div>
+  <div class="absolute bottom-0 left-0 w-96 h-96 pointer-events-none opacity-[.05]"
+       style="background: radial-gradient(ellipse at bottom left, #3b82f6, transparent 60%);"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: Copy -->
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6"
+             style="background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.24); color: #22d3ee;">
+          Our Story
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-black text-white leading-tight mb-6">
+          20+ Years Building
+          <span class="gradient-text"> Technology That Lasts</span>
+        </h2>
+        <p class="text-gray-300 text-lg leading-relaxed mb-5">
+          For more than 20 years, we've stood beside our partners, helping them grow with dependable technology and strategic digital solutions. Today, we're entering the next chapter together — simplifying AI so it becomes a powerful ally in your business, not a barrier.
+        </p>
+        <p class="text-gray-400 leading-relaxed mb-8">
+          Our mission is to build lasting partnerships that leverage intelligent technology to drive real growth, deliver measurable impact, and help you focus on what matters most: serving your customers and scaling with confidence.
+        </p>
+        <a href="https://saltech.ai/contact-us/"
+           class="btn-primary inline-flex items-center gap-2 text-white font-bold px-8 py-4 rounded-full text-base">
+          Start the Conversation
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+
+      <!-- Right: Feature grid + tagline box -->
+      <div class="reveal" style="transition-delay:.18s;">
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3"
+                 style="background: rgba(6,182,212,.14);">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <div class="text-white font-semibold text-sm">Client Satisfaction</div>
+            <div class="text-gray-500 text-xs mt-1">Our top priority</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3"
+                 style="background: rgba(6,182,212,.14);">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div class="text-white font-semibold text-sm">Tech Made Simple</div>
+            <div class="text-gray-500 text-xs mt-1">Our philosophy</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3"
+                 style="background: rgba(6,182,212,.14);">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <div class="text-white font-semibold text-sm">Scalable Solutions</div>
+            <div class="text-gray-500 text-xs mt-1">Built to grow with you</div>
+          </div>
+          <div class="glass-card rounded-2xl p-5 text-center">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center mx-auto mb-3"
+                 style="background: rgba(6,182,212,.14);">
+              <svg class="w-5 h-5 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            </div>
+            <div class="text-white font-semibold text-sm">Built on Trust</div>
+            <div class="text-gray-500 text-xs mt-1">Long-term partners</div>
+          </div>
+        </div>
+
+        <!-- Simplifying AI badge -->
+        <div class="rounded-2xl p-6" style="background: linear-gradient(135deg, rgba(6,182,212,.1), rgba(59,130,246,.08)); border: 1px solid rgba(6,182,212,.2);">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+              <svg class="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+              <div class="text-white font-bold text-lg">Simplifying AI™</div>
+              <div class="text-gray-400 text-sm mt-0.5">Making powerful AI accessible, practical, and profitable for your business.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                   TESTIMONIALS                          ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section class="py-24 lg:py-32 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-5"
+           style="background: rgba(6,182,212,.07); border: 1px solid rgba(6,182,212,.22); color: #0891b2;">
+        Client Stories
+      </div>
+      <h2 class="text-4xl sm:text-5xl font-black leading-tight mb-4" style="color: #0f172a;">
+        Trusted by Businesses
+        <span class="gradient-text"> Across the Country</span>
+      </h2>
+      <p class="text-lg text-gray-500 leading-relaxed mb-4">
+        Don't just take our word for it — hear from the businesses we've helped grow, modernize, and succeed.
+      </p>
+      <!-- Aggregate rating -->
+      <div class="flex items-center justify-center gap-1.5">
+        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <svg class="w-5 h-5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+        <span class="text-gray-500 text-sm ml-2 font-semibold">5.0 avg · 78+ reviews</span>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- Ben Wagner -->
+      <div class="testimonial-card rounded-2xl p-8 bg-gray-50 border border-gray-100 reveal">
+        <div class="flex gap-1 mb-5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="text-gray-400 text-xs ml-1 font-semibold">5.0</span>
+        </div>
+        <svg class="w-8 h-8 text-cyan-200 mb-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+        <blockquote class="text-gray-700 leading-relaxed text-sm mb-6">
+          "Great team of people that will go above and beyond to help you with anything! They help us market our business and I couldn't ask for better people to do it than the Saltech team!"
+        </blockquote>
+        <div class="flex items-center gap-3 pt-5 border-t border-gray-200">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+               style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">BW</div>
+          <div>
+            <div class="font-bold text-gray-900 text-sm">Ben Wagner</div>
+            <div class="text-gray-400 text-xs">Verified Client · 5.0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carole Gieseke -->
+      <div class="testimonial-card rounded-2xl p-8 bg-gray-50 border border-gray-100 reveal" style="transition-delay:.1s;">
+        <div class="flex gap-1 mb-5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="text-gray-400 text-xs ml-1 font-semibold">5.0</span>
+        </div>
+        <svg class="w-8 h-8 text-cyan-200 mb-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+        <blockquote class="text-gray-700 leading-relaxed text-sm mb-6">
+          "Saltech was the perfect partner to build a website to help us promote the assets of our community. The design is clean, the navigation is simple, and there are plenty of bells and whistles to make the site fun and interesting. It's everything we wanted."
+        </blockquote>
+        <div class="flex items-center gap-3 pt-5 border-t border-gray-200">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+               style="background: linear-gradient(135deg, #8b5cf6, #ec4899);">CG</div>
+          <div>
+            <div class="font-bold text-gray-900 text-sm">Carole Gieseke</div>
+            <div class="text-gray-400 text-xs">Verified Client · 5.0</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jonathan Chambers -->
+      <div class="testimonial-card rounded-2xl p-8 bg-gray-50 border border-gray-100 reveal" style="transition-delay:.2s;">
+        <div class="flex gap-1 mb-5">
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="text-gray-400 text-xs ml-1 font-semibold">5.0</span>
+        </div>
+        <svg class="w-8 h-8 text-cyan-200 mb-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+        </svg>
+        <blockquote class="text-gray-700 leading-relaxed text-sm mb-6">
+          "Great company to work with. They are working hard to assist us with marketing our product on the web and FB. Easy to work with and always prompt response. Glad we found Saltech to take care of our website."
+        </blockquote>
+        <div class="flex items-center gap-3 pt-5 border-t border-gray-200">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+               style="background: linear-gradient(135deg, #f59e0b, #ef4444);">JC</div>
+          <div>
+            <div class="font-bold text-gray-900 text-sm">Jonathan Chambers</div>
+            <div class="text-gray-400 text-xs">Verified Client · 5.0</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /testimonial grid -->
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                    CTA BANNER                           ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section class="py-24 lg:py-32 relative overflow-hidden"
+         style="background: linear-gradient(145deg, #0a1022 0%, #0f2a4a 50%, #0a1022 100%);">
+  <div class="absolute inset-0 tech-grid opacity-25 pointer-events-none"></div>
+  <div class="absolute top-0 right-0 w-80 h-80 opacity-[.08] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, #06b6d4, transparent); filter: blur(80px);"></div>
+  <div class="absolute bottom-0 left-0 w-64 h-64 opacity-[.06] rounded-full pointer-events-none"
+       style="background: radial-gradient(circle, #3b82f6, transparent); filter: blur(70px);"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+    <div class="inline-flex items-center gap-2 px-5 py-2 rounded-full text-xs font-bold tracking-widest uppercase mb-7"
+         style="background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.28); color: #fbbf24;">
+      <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span>
+      Ready to Get Started?
+    </div>
+    <h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-tight mb-5">
+      Your Next Big Move
+      <span class="gradient-text"> Starts Here.</span>
+    </h2>
+    <p class="text-xl text-gray-300 leading-relaxed max-w-2xl mx-auto mb-10">
+      Big ideas start with a simple conversation. Let's build something powerful together.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+      <a href="https://saltech.ai/contact-us/"
+         class="btn-gold text-white font-black px-12 py-4 rounded-full text-lg w-full sm:w-auto text-center">
+        Book A Consult
+      </a>
+      <a href="#services"
+         class="btn-outline text-white font-semibold px-10 py-4 rounded-full text-lg w-full sm:w-auto text-center">
+        View Our Services
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                 CONTACT SECTION                         ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<section id="contact" class="py-24 lg:py-32 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-start">
+
+      <!-- Left: Context -->
+      <div class="reveal">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase mb-6"
+             style="background: rgba(6,182,212,.07); border: 1px solid rgba(6,182,212,.22); color: #0891b2;">
+          Get In Touch
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-black leading-tight mb-6" style="color: #0f172a;">
+          Let's Build Something
+          <span class="gradient-text"> Powerful Together</span>
+        </h2>
+        <p class="text-gray-500 text-lg leading-relaxed mb-10">
+          Whether you're just exploring AI possibilities or ready to launch a full-scale transformation, our team is here to guide you every step of the way.
+        </p>
+
+        <div class="space-y-5">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.2);">
+              <svg class="w-5 h-5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-gray-900 text-sm mb-0.5">Iowa &amp; Texas</div>
+              <div class="text-gray-500 text-sm">Serving clients nationwide from our Midwest and Southern offices</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.2);">
+              <svg class="w-5 h-5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-gray-900 text-sm mb-0.5">Fast Response</div>
+              <div class="text-gray-500 text-sm">We typically reply within 1 business day</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: rgba(6,182,212,.09); border: 1px solid rgba(6,182,212,.2);">
+              <svg class="w-5 h-5 text-cyan-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="font-bold text-gray-900 text-sm mb-0.5">20+ Years of Expertise</div>
+              <div class="text-gray-500 text-sm">A trusted technology partner since 2004</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="reveal" style="transition-delay:.18s;">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+          <h3 class="text-xl font-black text-gray-900 mb-1">Start Your AI Journey</h3>
+          <p class="text-gray-500 text-sm mb-6">Fill out the form below or <a href="https://saltech.ai/contact-us/" class="text-cyan-600 hover:underline font-medium">visit our contact page</a> to schedule directly.</p>
+
+          <!-- Replace this form with Gravity Forms shortcode in WordPress -->
+          <form id="contact-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">First Name</label>
+                <input type="text" placeholder="John" required
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Last Name</label>
+                <input type="text" placeholder="Smith" required
+                       class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Email</label>
+              <input type="email" placeholder="john@yourcompany.com" required
+                     class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Company</label>
+              <input type="text" placeholder="Your Company Name"
+                     class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">How Can We Help?</label>
+              <select class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm text-gray-600 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow bg-white">
+                <option value="">Select a service…</option>
+                <option>AI &amp; Machine Learning</option>
+                <option>Software Development</option>
+                <option>Data &amp; Analytics</option>
+                <option>Digital Marketing</option>
+                <option>AI Agents</option>
+                <option>Strategy &amp; Consulting</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">Message</label>
+              <textarea rows="3" placeholder="Tell us about your project or challenge…"
+                        class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent transition-shadow resize-none"></textarea>
+            </div>
+            <button type="submit"
+                    class="btn-primary w-full text-white font-bold py-4 rounded-xl text-base">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                      FOOTER                             ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<footer style="background: #060d1a; border-top: 1px solid rgba(255,255,255,.06);">
+
+  <!-- Main footer grid -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12">
+
+      <!-- Brand -->
+      <div>
+        <a href="/" class="flex items-center gap-3 mb-4">
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+               style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+          </div>
+          <span class="text-white font-black text-xl tracking-tight">Saltech<span class="text-cyan-400">AI</span></span>
+        </a>
+        <p class="text-xs font-bold text-cyan-400 tracking-widest uppercase mb-4">Simplifying AI™</p>
+        <p class="text-gray-500 text-sm leading-relaxed mb-6">
+          Your Future. Our Focus. Helping businesses harness the power of AI to grow, compete, and thrive.
+        </p>
+        <!-- Social -->
+        <div class="flex gap-2.5">
+          <a href="#" aria-label="Facebook"
+             class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+             style="background: rgba(255,255,255,.06);"
+             onmouseover="this.style.background='rgba(6,182,212,.2)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+            <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn"
+             class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+             style="background: rgba(255,255,255,.06);"
+             onmouseover="this.style.background='rgba(6,182,212,.2)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+            <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </a>
+          <a href="#" aria-label="X / Twitter"
+             class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors"
+             style="background: rgba(255,255,255,.06);"
+             onmouseover="this.style.background='rgba(6,182,212,.2)'" onmouseout="this.style.background='rgba(255,255,255,.06)'">
+            <svg class="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-5">Services</h4>
+        <ul class="space-y-3">
+          <li><a href="/artificial-intelligence" class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>AI &amp; Machine Learning</a></li>
+          <li><a href="/software-development"    class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Software Development</a></li>
+          <li><a href="/data-analytics"          class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Data &amp; Analytics</a></li>
+          <li><a href="/digital-marketing"       class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Digital Marketing</a></li>
+          <li><a href="/ai-agents"               class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>AI Agents</a></li>
+          <li><a href="/strategy-consulting"     class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Strategy &amp; Consulting</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-5">Company</h4>
+        <ul class="space-y-3">
+          <li><a href="#about"   class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>About Us</a></li>
+          <li><a href="#"        class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Blog</a></li>
+          <li><a href="#"        class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Case Studies</a></li>
+          <li><a href="#"        class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Careers</a></li>
+          <li><a href="https://saltech.ai/contact-us/" class="text-gray-500 hover:text-cyan-400 text-sm transition-colors flex items-center gap-2"><span class="w-1 h-1 rounded-full bg-gray-700 flex-shrink-0"></span>Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Locations -->
+      <div>
+        <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-5">Locations</h4>
+        <div class="space-y-5 mb-7">
+          <div>
+            <div class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">Iowa</div>
+            <p class="text-gray-500 text-sm leading-relaxed">Serving clients throughout the Midwest region</p>
+          </div>
+          <div>
+            <div class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">Texas</div>
+            <p class="text-gray-500 text-sm leading-relaxed">Serving clients throughout the South &amp; Southwest</p>
+          </div>
+        </div>
+        <a href="https://saltech.ai/contact-us/"
+           class="btn-gold inline-flex items-center gap-2 text-white font-bold px-5 py-2.5 rounded-full text-sm">
+          Book A Consult
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom bar -->
+  <div style="border-top: 1px solid rgba(255,255,255,.06);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p class="text-gray-600 text-xs text-center sm:text-left">
+          © 2025 Saltech AI · Saltech Systems. All rights reserved. ·
+          <span class="text-cyan-600">Simplifying AI™</span>
+        </p>
+        <div class="flex gap-5">
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-xs transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-xs transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-xs transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ╔══════════════════════════════════════════════════════════╗
+     ║                    JAVASCRIPT                           ║
+     ╚══════════════════════════════════════════════════════════╝ -->
+<script>
+  // ─── Mobile menu toggle ───────────────────────────────────
+  const hamburger   = document.getElementById('hamburger');
+  const mobileMenu  = document.getElementById('mobile-menu');
+  const iconMenu    = document.getElementById('icon-menu');
+  const iconClose   = document.getElementById('icon-close');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    iconMenu.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  });
+
+  // Close mobile menu on link click
+  mobileMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      iconMenu.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+
+  // ─── Navbar scroll glaze ──────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => {
+    navbar.classList.toggle('nav-glazed', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // ─── Scroll-reveal (IntersectionObserver) ────────────────
+  const reveals = document.querySelectorAll('.reveal');
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  reveals.forEach(el => revealObs.observe(el));
+
+  // Trigger hero reveals immediately after paint
+  window.addEventListener('DOMContentLoaded', () => {
+    const heroEls = document.querySelectorAll('.hero-bg .reveal');
+    heroEls.forEach((el, i) => {
+      setTimeout(() => el.classList.add('visible'), 120 + i * 140);
+    });
+  });
+
+  // ─── Smooth anchor scroll ─────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      const href = this.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (target) {
+        e.preventDefault();
+        const offset = navbar.offsetHeight + 16;
+        window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ─── Contact form → redirect ──────────────────────────────
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    // Replace with Gravity Forms or backend endpoint
+    window.location.href = 'https://saltech.ai/contact-us/';
+  });
+</script>
+
+</body>
+</html>
